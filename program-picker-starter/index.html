@@ -3,43 +3,55 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Your Project Title Here</title>
+  <title>Which career path is right for you?</title>
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
   <main class="container">
-    <!-- TODO: Add your project title (h1) and a short subtitle (p) -->
+    <h1>Which Career Path Is Right For You?</h1>
+    <p class="subtitle">Answer a few quick questions and we'll point you to the right program.</p>
 
 
-    <!-- TODO: Build your quiz form below.
-         You'll need:
-         - A <form> element with id="quiz-form"
-         - At least 3-4 questions, each as a <div class="question">
-         - Each question should have a <label> and a <select> (or radio buttons / inputs)
-         - Each <select> needs a name attribute so we can read the answer in JavaScript
-         - A submit button with id="submit-btn"
-    -->
+    <form id="quiz-form">
+      <div class="question">
+        <label for="experience">What's your current experience?</label>
+        <select id="experience" name="experience" required>
+          <option value="">-- Select one --</option>
+          <option value="lawyer">Lawyer</option>
+          <option value="doctor">Doctor</option>
+          <option value="chef">Chef</option>
+          <option value="other">Other</option>
+        </select>
+      </div>
+      
+      <div class="question">
+        <label for="goals">Which field are you interested in?</label>
+        <select id="goals" name="goals" required>
+          <option value="">-- Select one --</option>
+          <option value="Law">Law</option>
+          <option value="medicine">Medicine</option>
+          <option value="software development">Software Development</option>
+          <option value="entrepreneurship">Entrepreneurship</option>
+          <option value="counseling">Counseling</option>
+        </select>
+      </div>
 
+      <button type="submit">Find My Career Path</button>
+    </form>
 
-    <!-- TODO: Add a result section that starts hidden.
-         You'll need:
-         - <div id="result" class="hidden">
-         - An <h2> heading
-         - A container <div id="result-content"></div> for the AI's response
-         - A "Start Over" button with id="reset-btn"
-    -->
+    <div id="result" class="hidden">
+      <h2>Your Recommended Path</h2>
+      <div id="result-content"></div>
+      <button id="reset-btn">Start Over</button>
+    </div>
 
+    <div id="loading" class="hidden">
+      <p>Thinking... 🤔</p>
+    </div>
 
-    <!-- TODO: Add a loading indicator (hidden by default).
-         <div id="loading" class="hidden"> with a "thinking..." message
-    -->
-
-
-    <!-- TODO: Add an error message section (hidden by default).
-         <div id="error" class="hidden"> with a friendly error message
-    -->
-
-
+    <div id="error" class="hidden">
+      <p>Something went wrong. Please try again.</p>
+    </div>
   </main>
 
   <script src="script.js"></script>

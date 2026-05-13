@@ -1,6 +1,16 @@
 /* Starter CSS — make it your own!
    The tutorial includes a sample stylesheet you can reference,
    but try to design something that fits YOUR project's theme. */
+:root {
+  --teal: #c42929;
+  --teal-dark: #69bd38da;
+  --teal-glow: rgba(113, 195, 198, 0.12);
+  --dark: #ae6d39;
+  --dark-card-border: rgba(41,190,196,0.15);
+  --cream: #F5F3EF;
+  --white: #FFFFFF;
+  --text-on-dark: #D0D0D0;
+}
 
 * {
   box-sizing: border-box;
@@ -10,26 +20,135 @@
 
 body {
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  /* TODO: Pick a background — solid color, gradient, or image */
+  background: linear-gradient(170deg, #0C1618 0%, #5399a4 40%, #cdd3d3 70%, #810a0a 100%);
   min-height: 100vh;
   padding: 2rem 1rem;
 }
 
-/* TODO: Style your .container — give it max-width, padding, background, border-radius, etc. */
+.container {
+  max-width: 600px;
+  margin: 0 auto;
+  /* Dark card gradient with teal glow */
+  background:
+    radial-gradient(80% 60% at 70% 50%, rgba(34, 141, 141, 0.18) 0%, rgba(13, 140, 140, 0) 65%),
+    linear-gradient(160deg, rgba(19,51,56,0.9), rgba(39, 54, 57, 0.95));
+  padding: 2.5rem;
+  border-radius: 12px;
+  border: 1px solid var(--dark-card-border);
+  box-shadow: 0 20px 60px rgba(108, 79, 79, 0.4);
+}
 
 
-/* TODO: Style your headings (h1, h2) */
+
+h1 {
+  font-size: 1.75rem;
+  margin-bottom: 0.5rem;
+  color: var(--white);
+  font-weight: 800;
+}
 
 
-/* TODO: Style your form labels and selects/inputs */
+.subtitle {
+  color: var(--text-on-dark);
+  margin-bottom: 2rem;
+}
 
+.question {
+  margin-bottom: 1.5rem;
+}
 
-/* TODO: Style your buttons (including hover and disabled states) */
+label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+  color: var(--white);
+}
 
+select {
+  width: 100%;
+  padding: 0.75rem;
+  font-size: 1rem;
+  border: 2px solid var(--dark-card-border);
+  border-radius: 8px;
+  background: rgba(15, 26, 28, 0.6);
+  color: var(--white);
+  cursor: pointer;
+  transition: border-color 0.3s;
+}
 
-/* Utility class — keep this. It's used to show/hide elements via JavaScript. */
+select:focus {
+  outline: none;
+  border-color: var(--teal);
+}
+
+select:hover {
+  border-color: var(--teal);
+}
+
+select option {
+  background: var(--dark);
+  color: var(--white);
+}
+
+button {
+  width: 100%;
+  padding: 0.875rem;
+  font-size: 1rem;
+  font-weight: 600;
+  background: var(--teal);
+  color: var(--white);
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 0 12px 3px rgba(7, 33, 32, 0.6);
+}
+
+button:disabled {
+  background: rgba(41, 190, 196, 0.3);
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
 .hidden {
   display: none;
+}
+
+#result {
+  margin-top: 2rem;
+  padding: 1.5rem;
+  background: rgba(15, 26, 28, 0.6);
+  border-radius: 8px;
+  border-left: 4px solid var(--teal);
+}
+
+#result h2 {
+  margin-bottom: 1rem;
+  color: var(--white);
+}
+
+#result-content {
+  margin-bottom: 1.5rem;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  color: var(--text-on-dark);
+}
+
+#loading,
+#error {
+  margin-top: 2rem;
+  text-align: center;
+  padding: 1rem;
+  color: var(--text-on-dark);
+}
+
+#error {
+  color: #ff8585;
 }
 
 /* TODO: Style your #result, #loading, and #error sections */
